@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi Pengaduan Warga</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:#17373a;font:16px/1.5 system-ui,sans-serif}main{width:min(850px,92vw);margin:32px auto 72px}header,section,article{background:white;border:1px solid #d0dfdc;border-radius:15px;padding:18px;margin:12px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(1.6rem,5vw,2.5rem)}a{color:#09594c}button{background:#09594c;color:white;border:0;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}button:disabled{opacity:.5}label{display:block;font-weight:650;margin-top:12px}select,input,textarea{display:block;width:100%;padding:8px;border:1px solid #718986;border-radius:8px;font:inherit;margin-bottom:8px}.actions{display:flex;gap:8px;flex-wrap:wrap}.phase{position:sticky;top:0;background:#edf6f2;z-index:1}.result{color:#335958}#message{min-height:1.5em;color:#853620}summary{cursor:pointer;font-weight:700}
+</style>
+<script defer src="simulasi.js"></script>
+</head>
+<body>
+<main>
+<header><a href="./">Halaman utama penelitian</a><h1>Simulasi Pengaduan Warga</h1><p>Tangani pengaduan sesuai aturan pada sesi. Semua laporan dan rujukan bersifat fiktif.</p></header>
+<section id="login">
+<form id="login-form">
+<label for="nim">NIM mahasiswa</label><input id="nim" name="nim" required pattern="[A-Za-z0-9]{5,24}" maxlength="24" autocomplete="off">
+<label for="code">Kode undangan</label><input id="code" name="code" required pattern="[A-Fa-f0-9]{32}" maxlength="32" type="password" autocomplete="off">
+<button>Masuk atau lanjutkan</button>
+</form>
+<p><a href="pretest.html">Buka survei awal dan pretest</a></p>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="workspace"></div>
+</main>
+</body>
+</html>
