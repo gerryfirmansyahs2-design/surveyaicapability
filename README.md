@@ -15,6 +15,21 @@ Butir ditulis untuk penelitian ini. Draf ini belum memiliki bukti validitas dan 
 
 Gunakan pretest sebelum pengarahan mode. Pertahankan materi pretest yang berbeda dari tugas simulasi. Sebelum rekrutmen, lengkapi informasi persetujuan sesuai protokol kampus, termasuk kontak penelitian, masa penyimpanan, dan tata cara penarikan data. Data berkode tetap dapat ditautkan ke individu oleh tim yang memegang daftar pasangan kode. Pisahkan daftar itu dari data analisis.
 
+## Penetapan level kapabilitas awal
+
+Laporkan **profil empat dimensi** per peserta: verifikasi, instruksi dan batas tindakan, intervensi, serta penggunaan data yang aman. Pertanyaan tentang jumlah alat, frekuensi penggunaan, dan keyakinan diri menjadi data profil. Simpan skor kapabilitas awal sebelum peserta menjalani ketiga mode eksperimen.
+
+| Level usulan | Deskripsi perilaku |
+|---|---|
+| 0 — Belum tampak | Jawaban belum menunjukkan tindakan yang sesuai dengan situasi. |
+| 1 — Dasar | Peserta mengenali sebagian persoalan atau menyebut tindakan umum, dengan langkah penting yang masih terlewat. |
+| 2 — Mandiri pada tugas terstruktur | Peserta memilih tindakan inti yang sesuai dengan informasi, aturan, dan kewenangannya, serta memberi alasan yang relevan. |
+| 3 — Mampu menangani pengecualian | Peserta memenuhi kriteria tingkat sebelumnya dan menunjukkan langkah lanjutan yang tepat untuk mengelola ketidakpastian, pengecualian, atau dampak tindakan. |
+
+Deskriptor ini merupakan usulan untuk pilot. Turunkan menjadi jangkar perilaku spesifik per soal dan simpan rubrik rinci secara privat. Satu soal per dimensi memberi indikasi awal, sehingga tambahkan tugas paralel atau observasi praktik bila level individu akan dipakai untuk keputusan penting. Siapkan dua penilai, gunakan respons pilot untuk membandingkan kesepakatan sebelum rekonsiliasi, lalu tetapkan aturan klasifikasi sebelum pengumpulan data utama. Jangan mengubah ambang setelah melihat hasil simulasi.
+
+Jika dibutuhkan ringkasan satu tingkat, uji aturan konservatif **tingkat tertinggi yang dicapai di semua dimensi**. Contoh skor 3, 2, 1, 3 menghasilkan tingkat minimum terkonfirmasi 1 dan tetap ditampilkan bersama profil lengkap. Jawaban hilang diberi status belum dapat dinilai. Untuk analisis moderasi, simpan skor numerik awal dan tetapkan aturan agregasinya sebelum analisis. Level digunakan untuk pelaporan profil dan dibedakan dari konfigurasi A, B, dan C, yang merupakan pengaturan pembagian kewenangan dalam eksperimen.
+
 ## Menjalankan formulir
 
 1. Sajikan folder melalui server statis, misalnya dari root repo dengan `python3 -m http.server 8000`. Formulir berfungsi sebagai pratinjau sampai konfigurasi penyimpanan diisi.
