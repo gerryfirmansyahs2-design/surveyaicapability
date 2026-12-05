@@ -1,25 +1,38 @@
 <!doctype html>
 <html lang="id">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Penggunaan AI dan Pengambilan Keputusan</title>
+<title>Studi Kolaborasi Manusia dan Agen AI</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#172f32;font:16px/1.55 system-ui,sans-serif}main{width:min(720px,92vw);margin:36px auto}header,fieldset{background:white;border:1px solid #d4e0df;border-radius:16px;padding:24px;margin:0 0 20px}h1{font-size:clamp(1.55rem,4vw,2.3rem);line-height:1.16;margin:0 0 12px}legend{font-weight:750;background:#f2f5f5;padding:0 8px}label:not(.check){display:block;font-weight:650;margin-top:16px}input:not([type=checkbox]),select,textarea{display:block;width:100%;background:#fff;border:1px solid #78918f;border-radius:8px;padding:.7rem;color:inherit;font:inherit}textarea{resize:vertical}button{background:#135f55;color:white;border:0;border-radius:8px;padding:.8rem 1.5rem;font:inherit;font-weight:700}button:disabled{opacity:.55}small{display:block;margin-top:8px}article+article{border-top:1px solid #d4e0df;margin-top:24px;padding-top:8px}#status{white-space:pre-wrap}summary{cursor:pointer}
+:root{color-scheme:light;--ink:#142d32;--muted:#4b6267;--green:#095e54;--line:#cbdcda;--paper:#f3f7f6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{width:min(960px,calc(100% - 36px));margin:clamp(20px,7vw,84px) auto}header{background:#143c40;color:white;border-radius:24px;padding:clamp(24px,6vw,62px)}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.08;margin:0 0 16px;max-width:16ch;letter-spacing:-.04em}header p{color:#dfefed;max-width:56ch;margin:0}nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}nav a{border:1px solid #c6e5df;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:700;color:#fff}nav a:first-child{background:#e7f8f1;color:#163c39}a:focus-visible,summary:focus-visible{outline:3px solid #398574;outline-offset:4px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);margin-top:20px}h2{font-size:1.35rem;margin:0 0 12px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}.steps li{padding:16px;background:var(--paper);border-radius:12px}.steps strong{display:block;margin-bottom:4px}.steps p,.panel p{margin:0;color:var(--muted)}.status{margin-top:16px!important}.panel p+p{margin-top:10px}summary{cursor:pointer;font-weight:700}details p{margin-top:8px!important}@media(max-width:650px){.steps{grid-template-columns:1fr}}
 </style>
+</head>
+<body>
 <main>
-<header><h1>Penggunaan AI dan Pengambilan Keputusan</h1><p>Formulir penelitian untuk mahasiswa S1 dan S2. Jawab sesuai pengalaman dan pertimbangan Anda sendiri. Kerjakan bagian skenario tanpa bantuan AI atau orang lain.</p></header>
-<form id="survey">
-<fieldset><legend>Partisipasi</legend>
-<p>Partisipasi bersifat sukarela dan tidak memengaruhi nilai. Anda dapat berhenti sebelum mengirim. Formulir meminta NIM dan kode undangan untuk verifikasi. Data analisis dicocokkan dengan sesi simulasi melalui ID penelitian. Hindari mencantumkan nama, nomor telepon, atau informasi pribadi dalam jawaban.</p>
-<label class="check"><input type="checkbox" id="consent" required> Saya bersedia mengikuti penelitian ini.</label>
-<label for="nim">NIM mahasiswa</label><input id="nim" name="nim" required pattern="[A-Za-z0-9]{5,24}" maxlength="24" autocomplete="off" spellcheck="false">
-<label for="code">Kode undangan</label><input id="code" name="code" required pattern="[A-Fa-f0-9]{32}" maxlength="32" autocomplete="off" spellcheck="false"><small>Salin kode pribadi dari tim penelitian.</small>
-</fieldset>
-<fieldset id="profile"><legend>Pengalaman dan persepsi penggunaan AI</legend></fieldset>
-<fieldset id="scenarios"><legend>Tes skenario</legend><p>Semua situasi berikut fiktif. Gunakan informasi yang tersedia dan jelaskan tindakan Anda secara singkat.</p></fieldset>
-<button type="submit" id="send">Kirim jawaban</button>
-<p id="status" role="status" aria-live="polite"></p>
-</form>
+<header>
+<h1>Studi Kolaborasi Manusia dan Agen AI</h1>
+<p>Penelitian ini mempelajari cara peserta menggunakan AI, menilai rekomendasi, dan menangani pengaduan dalam simulasi. Partisipasi bersifat sukarela dan tidak memengaruhi nilai akademik.</p>
+<nav aria-label="Pilihan peserta">
+<a href="pretest.html">Mulai penelitian</a>
+<a href="#informasi">Informasi dan bantuan</a>
+</nav>
+</header>
+<section class="panel" aria-labelledby="alur">
+<h2 id="alur">Alur penelitian</h2>
+<ol class="steps">
+<li><strong>Survei awal dan pretest</strong><p>Masukkan NIM dan kode undangan, berikan persetujuan, lalu jawab pertanyaan profil dan skenario singkat.</p></li>
+<li><strong>Tiga sesi simulasi</strong><p>Kerjakan tugas penanganan pengaduan sesuai urutan yang ditetapkan tim penelitian. Instruksi muncul pada awal setiap sesi.</p></li>
+<li><strong>Pertanyaan pascasimulasi</strong><p>Jawab tiga pertanyaan singkat setelah tiap sesi. Refleksi akhir bersifat opsional.</p></li>
+</ol>
+<p class="status"><strong>Yang tersedia saat ini:</strong> survei awal dan pretest. Tim penelitian akan memberi informasi saat simulasi siap.</p>
+</section>
+<section class="panel" id="informasi" aria-labelledby="bantuan">
+<h2 id="bantuan">Informasi dan bantuan</h2>
+<p>NIM dan kode undangan digunakan untuk mencocokkan jawaban dengan ID penelitian. Nama dan nomor telepon tidak diperlukan dalam jawaban. Anda dapat berhenti sebelum mengirim formulir.</p>
+<p>Jika kode undangan tidak tersedia atau Anda memiliki pertanyaan, hubungi tim penelitian melalui kanal yang digunakan untuk mengirim undangan.</p>
+</section>
 </main>
-<script src="survey.js"></script>
+</body>
 </html>
