@@ -5,8 +5,8 @@ const config = { url: "", publishableKey: "" };
 
 const profile = [
   ["days", "Dalam 30 hari terakhir, pada berapa hari Anda menggunakan AI?", ["0", "1–3", "4–10", "11–20", "21–30"]],
-  ["tools", "Alat AI apa yang paling sering Anda gunakan dalam 30 hari terakhir?", ["Tidak menggunakan AI", "ChatGPT", "Gemini", "Claude", "Copilot", "Lainnya"]],
-  ["purpose", "Untuk tujuan utama apa Anda menggunakan AI dalam 30 hari terakhir?", ["Tidak menggunakan AI", "Memahami materi atau mencari penjelasan", "Menulis, menyunting, atau merangkum", "Pemrograman atau analisis data", "Pekerjaan profesional", "Lainnya"]],
+  ["tools", "Alat AI apa saja yang Anda gunakan dalam 30 hari terakhir?", ["Tidak menggunakan AI", "ChatGPT", "Gemini", "Claude", "Microsoft Copilot", "GitHub Copilot", "Perplexity", "NotebookLM", "Canva AI", "Lainnya"]],
+  ["purpose", "Untuk kegiatan apa saja Anda menggunakan AI dalam 30 hari terakhir?", ["Tidak menggunakan AI", "Memahami materi atau mencari penjelasan", "Menulis, menyunting, atau merangkum", "Pemrograman", "Analisis data", "Membuat gambar, audio, atau video", "Otomatisasi pekerjaan", "Lainnya"]],
   ["agent", "Pernahkah Anda memakai AI yang dapat menjalankan tindakan, misalnya memperbarui dokumen atau mengirim pesan?", ["Belum pernah", "Pernah", "Tidak yakin"]],
   ["check", "Saat menggunakan keluaran AI dalam 30 hari terakhir, seberapa sering Anda memeriksa ketepatannya?", ["Tidak pernah", "Jarang", "Kadang-kadang", "Sering", "Selalu", "Tidak menggunakan keluaran AI"]],
   ["confidence", "Seberapa yakin Anda dapat mengenali rekomendasi AI yang keliru?", ["1 · Sangat tidak yakin", "2 · Tidak yakin", "3 · Cukup yakin", "4 · Yakin", "5 · Sangat yakin"]]
@@ -46,8 +46,36 @@ function add(parent, tag, text) {
   return element;
 }
 
+const multipleFields = new Set(["tools", "purpose"]);
+
 for (const [name, question, options] of profile) {
   const group = document.querySelector("#profile");
+  if (multipleFields.has(name)) {
+    const field = add(group, "fieldset");
+    add(field, "legend", question);
+    add(field, "small", "Pilih semua yang sesuai.");
+    for (const option of options) {
+      const label = add(field, "label");
+      label.className = "check";
+      label.style.display = "block";
+      const checkbox = add(label, "input");
+      checkbox.type = "checkbox";
+      checkbox.name = name;
+      checkbox.value = option;
+      label.append(" ", option);
+    }
+    field.addEventListener("change", (event) => {
+      const selected = event.target;
+      if (!selected.checked) return;
+      const noUse = "Tidak menggunakan AI";
+      for (const checkbox of field.querySelectorAll("input")) {
+        if (checkbox !== selected && (selected.value === noUse || checkbox.value === noUse)) {
+          checkbox.checked = false;
+        }
+      }
+    });
+    continue;
+  }
   add(group, "label", question).htmlFor = name;
   const select = add(group, "select");
   select.name = select.id = name;
@@ -90,7 +118,22 @@ if (!config.url || !config.publishableKey) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (button.disabled) return;
-  const { code, ...answers } = Object.fromEntries(new FormData(form));
+  const data = new FormData(form);
+  const { code, ...answers } = Object.fromEntries(data);
+  for (const name of multipleFields) {
+    const selections = data.getAll(name);
+    if (!selections.length) {
+      status.textContent = "Pilih minimal satu jawaban pada pertanyaan alat AI dan kegiatan penggunaan.";
+      form.querySelector(`input[name="${name}"]`).focus();
+      return;
+    }
+    answers[name] = selections.join(" | ");
+  }
+  const noUse = "Tidak menggunakan AI";
+  if ([...multipleFields].some((name) => (answers[name] === noUse) !== (answers.days === "0"))) {
+    status.textContent = "Sesuaikan jawaban alat dan kegiatan dengan jumlah hari penggunaan AI dalam 30 hari terakhir.";
+    return;
+  }
   if (scenarios.some(([name]) => !answers[name].trim())) {
     status.textContent = "Lengkapi semua jawaban skenario sebelum mengirim.";
     return;
