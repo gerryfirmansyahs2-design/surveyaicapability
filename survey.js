@@ -1,7 +1,7 @@
 "use strict";
 
 // The publishable key is public by design. Never use a secret or service_role key.
-const config = { url: "", publishableKey: "" };
+const config = { url: "https://ultchrsgbdsvigcfznxn.supabase.co", publishableKey: "sb_publishable_OqVUJQZXE5iyZSAWW28UNg_uE53hM9D" };
 
 const profile = [
   ["days", "Dalam 30 hari terakhir, pada berapa hari Anda menggunakan AI?", ["0", "1–3", "4–10", "11–20", "21–30"]],
@@ -119,7 +119,7 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (button.disabled) return;
   const data = new FormData(form);
-  const { code, ...answers } = Object.fromEntries(data);
+  const { code, nim, ...answers } = Object.fromEntries(data);
   for (const name of multipleFields) {
     const selections = data.getAll(name);
     if (!selections.length) {
@@ -144,11 +144,11 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch(config.url.replace(/\/$/, "") + "/rest/v1/rpc/submit_ai_survey", {
       method: "POST",
       headers: { apikey: config.publishableKey, "Content-Type": "application/json" },
-      body: JSON.stringify({ participant_code: code.toLowerCase(), answers, consent_given: true })
+      body: JSON.stringify({ participant_code: code.toLowerCase(), student_number: nim.trim().toUpperCase(), answers, consent_given: true })
     });
     if (!response.ok) throw new Error("Request failed");
     if (await response.json() !== true) {
-      status.textContent = "Kode tidak dapat digunakan atau jawaban dengan kode ini sudah tercatat. Hubungi tim penelitian jika perlu.";
+      status.textContent = "Pastikan NIM dan kode undangan cocok. Jawaban yang sudah tercatat tidak dapat ditimpa. Hubungi tim penelitian jika perlu.";
       button.disabled = false;
       return;
     }
