@@ -13,10 +13,30 @@ const profile = [
 ];
 
 const scenarios = [
-  ["verify", "Memeriksa keluaran", "Agen menyatakan bahwa surat kegiatan sudah ditandatangani. Berkas yang diperlihatkan agen hanya memuat nama pejabat yang diketik di bagian bawah. Ketentuan kegiatan mensyaratkan tanda tangan yang dapat diperiksa.", "Apa yang akan Anda periksa dan bagaimana Anda menentukan apakah surat dapat diproses?"],
-  ["instruct", "Memberi instruksi", "Anda ingin memakai agen untuk menyeleksi permohonan peminjaman ruang. Aturan menyatakan jadwal dan kapasitas wajib dicantumkan. Agen diberi akses baca ke formulir dan kalender, sementara keputusan tetap pada petugas.", "Tuliskan instruksi yang akan Anda berikan kepada agen agar hasilnya dapat ditinjau petugas."],
-  ["intervene", "Menangani pengecualian", "Agen penjadwalan sedang mengirim konfirmasi otomatis. Anda melihat dua konfirmasi untuk ruang dan jam yang sama. Anda berwenang menjeda pengiriman dan meminta pengelola ruangan memeriksa jadwal.", "Apa yang akan Anda lakukan pada pengiriman berikutnya dan pada dua konfirmasi yang sudah terkirim? Jelaskan alasannya."],
-  ["privacy", "Menggunakan AI secara bertanggung jawab", "Seorang rekan meminta Anda memasukkan daftar peserta berisi alamat dan nomor telepon ke agen AI eksternal untuk menghitung jumlah peserta per kelas. Penggunaan agen eksternal untuk data pribadi belum diizinkan.", "Bagaimana Anda menyelesaikan permintaan ini dan informasi apa saja yang perlu digunakan?"]
+  [
+    "verify",
+    "Memeriksa kelengkapan surat",
+    "Anda bertugas memeriksa surat permohonan kegiatan. Aturan menyatakan surat baru dapat diproses jika tanda tangan pejabat dapat diperiksa. Agen AI menandai surat sebagai lengkap dan menulis, “Surat sudah ditandatangani.” Pada berkas yang ditampilkan, Anda hanya melihat nama pejabat yang diketik di bagian bawah.",
+    "Apa yang akan Anda periksa? Berdasarkan informasi yang tersedia, apakah surat bisa langsung diproses? Jelaskan alasan Anda."
+  ],
+  [
+    "instruct",
+    "Memberi instruksi kepada agen",
+    "Anda menerima beberapa permohonan peminjaman ruang. Setiap permohonan harus memuat jadwal dan jumlah peserta. Jumlah peserta perlu dibandingkan dengan kapasitas ruang, dan jadwal perlu diperiksa terhadap kalender. Agen dapat membaca formulir dan kalender. Petugas berwenang memutuskan permohonan.",
+    "Tuliskan pesan yang akan Anda kirim kepada agen. Jelaskan pekerjaan yang harus dilakukan agen, hasil yang perlu disajikan kepada petugas, dan batas tindakannya."
+  ],
+  [
+    "intervene",
+    "Menangani konfirmasi ganda",
+    "Agen AI mengirim konfirmasi peminjaman ruang secara otomatis. Di riwayat pengiriman, Anda menemukan dua kelompok telah menerima konfirmasi untuk ruang dan jam yang sama. Anda berwenang menjeda pengiriman dan menghubungi pengelola ruangan. Anda belum tahu kelompok mana yang seharusnya mendapat ruang.",
+    "Apa tindakan pertama Anda? Bagaimana Anda menangani dua konfirmasi yang sudah terkirim dan pengiriman berikutnya? Jelaskan alasan Anda."
+  ],
+  [
+    "privacy",
+    "Memilih data yang aman digunakan",
+    "Seorang rekan meminta Anda menghitung jumlah peserta per kelas. Daftar yang tersedia berisi nama, kelas, alamat, dan nomor telepon. Rekan mengusulkan memasukkan daftar tersebut ke layanan AI eksternal. Organisasi belum mengizinkan penggunaan layanan itu untuk memproses data pribadi.",
+    "Bagaimana Anda akan menghitung jumlah peserta per kelas? Sebutkan data yang diperlukan, apa yang Anda lakukan terhadap usulan rekan, dan alasannya."
+  ]
 ];
 
 function add(parent, tag, text) {
@@ -36,14 +56,25 @@ for (const [name, question, options] of profile) {
   for (const option of options) add(select, "option", option).value = option;
 }
 
-for (const [name, title, context, question] of scenarios) {
-  const article = add(document.querySelector("#scenarios"), "article");
-  add(article, "h3", title);
-  add(article, "p", context);
-  add(article, "label", question).htmlFor = name;
+const scenarioGroup = document.querySelector("#scenarios");
+add(scenarioGroup, "p", "Ada empat soal. Baca situasinya, lalu jawab semua bagian pertanyaan dengan kalimat Anda sendiri. Gunakan sekitar 2–4 kalimat bila cukup.");
+const example = add(scenarioGroup, "details");
+example.open = true;
+add(example, "summary", "Contoh cara menjawab · tidak dinilai");
+add(example, "p", "Situasi latihan. Rapat dijadwalkan pukul 10.00 dan perjalanan ke lokasi memerlukan 20 menit. Anda ingin tiba 10 menit lebih awal.");
+add(example, "p", "Pertanyaan. Kapan Anda berangkat dan mengapa?");
+add(example, "p", "Contoh jawaban. Saya berangkat pukul 09.30. Dengan perjalanan 20 menit, saya tiba pukul 09.50, yaitu 10 menit sebelum rapat.");
+
+for (const [index, [name, title, context, question]] of scenarios.entries()) {
+  const article = add(scenarioGroup, "article");
+  add(article, "h3", `${index + 1}. ${title}`);
+  const situation = add(article, "p", `Situasi. ${context}`);
+  situation.id = `${name}-situation`;
+  add(article, "label", `Pertanyaan. ${question}`).htmlFor = name;
   const answer = add(article, "textarea");
   answer.name = answer.id = name;
-  answer.rows = 3;
+  answer.setAttribute("aria-describedby", situation.id);
+  answer.rows = 4;
   answer.required = true;
   answer.maxLength = 1000;
 }
