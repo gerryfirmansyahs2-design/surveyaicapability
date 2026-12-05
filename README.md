@@ -32,28 +32,27 @@ Jika dibutuhkan ringkasan satu tingkat, uji aturan konservatif **tingkat terting
 
 ## Menjalankan formulir
 
-1. Sajikan folder melalui server statis, misalnya dari root repo dengan `python3 -m http.server 8000`. Formulir berfungsi sebagai pratinjau sampai konfigurasi penyimpanan diisi.
-2. Buat proyek Supabase dan jalankan `storage.sql` satu kali di SQL Editor.
-3. Sebelum membuat kode produksi, lakukan uji dengan satu ID mahasiswa khusus, misalnya S1-00. Setelah verifikasi simpan, ulang kirim, dan ekspor dari dasbor privat, pisahkan atau hapus respons uji sesuai protokol.
-4. Jalankan kueri berikut sekali untuk membuat 100 kode acak. Simpan hasil kueri di tempat yang hanya dapat diakses tim penelitian. Bagikan satu kode per peserta secara privat. Kolom `participant_id` seperti S1-01 dipakai untuk mencocokkan dengan log simulasi. Kode acak digunakan hanya untuk mengotorisasi pengiriman formulir.
+Proyek Supabase `surveyaicapability` menggunakan region Singapura. Skema `storage.sql` sudah diterapkan pada proyek tersebut. Untuk proyek baru, jalankan skrip satu kali. Formulir menggunakan URL proyek dan publishable key. Gunakan GitHub Pages dari branch `main`, folder root, untuk menyajikan formulir.
+
+### Mendaftarkan peserta
+
+1. Siapkan daftar privat dengan dua kolom `participant_id` dan `nim`. Gunakan S1-01 sampai S1-50 dan S2-01 sampai S2-50. Simpan NIM sebagai teks agar angka nol di depan tetap ada.
+2. Di dasbor privat Supabase, gunakan pola kueri berikut dengan pasangan ID dan NIM yang telah diperiksa. Contoh memakai data fiktif. Jangan commit daftar riil atau hasil kueri.
+3. Bagikan kode undangan secara privat kepada masing-masing mahasiswa. Masukkan ID penelitian pada log simulasi A/B/C. Untuk ekspor analisis, gunakan tabel `ai_survey_responses`, yang menyimpan jawaban dan ID penelitian tanpa kolom NIM.
 
 ```sql
-with codes as materialized (
-  select cohort || '-' || lpad(n::text, 2, '0') as id,
+with roster(participant_id, nim) as (
+  values ('S1-00', 'FIKTIF01')
+), codes as materialized (
+  select participant_id, upper(btrim(nim)) as nim,
          replace(gen_random_uuid()::text, '-', '') as code
-  from (values ('S1'), ('S2')) groups(cohort)
-  cross join generate_series(1, 50) series(n)
+  from roster
 ), inserted as (
-  insert into public.ai_survey_participants
-  select id, sha256(convert_to(code, 'UTF8')) from codes
-  on conflict do nothing
+  insert into public.ai_survey_participants (participant_id, nim, code_hash)
+  select participant_id, nim, sha256(convert_to(code, 'UTF8')) from codes
   returning participant_id
 )
-select id, code from codes join inserted on id = participant_id order by id;
+select codes.participant_id, codes.code from codes join inserted using (participant_id);
 ```
 
-5. Isi URL proyek dan **publishable key** Supabase pada `survey.js`. Simpan kunci rahasia, hasil kueri kode, dan CSV respons di luar repositori publik.
-6. Di GitHub, pilih **Settings → Pages** dan publikasikan dari branch `main`, folder root, setelah formulir dan penyimpanan lulus uji.
-7. Ekspor tabel `ai_survey_responses` secara privat. Kolom `answers` berisi JSON dengan indikator profil dan jawaban skenario.
-
-Penyimpanan hanya menerima kode terbit yang valid. Pengiriman identik dengan kode yang sudah tercatat dikonfirmasi kembali tanpa membuat baris tambahan. Pengiriman dengan isi yang berbeda tidak menimpa jawaban. Akses baca tabel melalui peran publik ditutup.
+Pengiriman identik dikonfirmasi kembali tanpa menambah baris. Pengiriman berbeda dengan kode yang sama tidak menimpa respons. NIM disimpan di tabel pemetaan, dengan akses baca publik ditutup. Sebelum mengundang mahasiswa, uji satu peserta fiktif melalui tautan yang dipublikasikan dan periksa barisnya di dasbor.
