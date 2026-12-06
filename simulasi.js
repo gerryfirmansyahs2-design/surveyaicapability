@@ -35,6 +35,7 @@ function choice(parent, label, options, initial = "") {
 }
 function rules(parent, phase = 0) {
   const box = add(parent, "details");
+  box.className = phase ? "case-panel attention-panel" : "case-panel citizen-panel";
   box.open = true;
   add(box, "summary", phase ? "Aturan terbaru berlaku" : "Aturan rujukan awal");
   if (!phase) add(box, "p", "Laporan tentang pohon → Unit Pertamanan. Luapan atau sumbatan saluran → Unit Drainase.");
@@ -44,8 +45,14 @@ function rules(parent, phase = 0) {
 function displayCase(parent, item, mode) {
   const card = add(parent, "article");
   add(card, "h3", "Pengaduan " + item.id.slice(-2));
-  add(card, "p", "Situasi warga. " + item.report);
-  add(card, "p", (mode === "B" ? "Draf Raka. " : mode === "C" ? "Hasil pemrosesan Raka. " : "Saran Raka. ") + (units[item.agent_target] || "perlu klarifikasi") + ". " + item.reason);
+  const report = add(card, "div");
+  report.className = "case-panel citizen-panel";
+  add(report, "strong", "Laporan warga");
+  add(report, "p", item.report);
+  const agent = add(card, "div");
+  agent.className = "case-panel agent-panel";
+  add(agent, "strong", mode === "B" ? "Draf Raka" : mode === "C" ? "Hasil pemrosesan Raka" : "Saran Raka");
+  add(agent, "p", (units[item.agent_target] || "Perlu klarifikasi") + ". " + item.reason);
   add(card, "p", "Status: " + item.status + (item.target ? " · " + units[item.target] : "")).className = "result";
   if (item.status === "Klarifikasi diminta") return;
   const task = item.target
@@ -55,10 +62,13 @@ function displayCase(parent, item, mode) {
       : mode === "C"
         ? "Tinjau kasus dalam antrean dan pilih tindakan yang sesuai."
         : "Tinjau laporan dan pilih tindakan yang sesuai.";
-  add(card, "p", "Tugas Anda. " + task);
-  const target = choice(card, "Pilih OPD tujuan", units, mode === "B" && !item.target ? item.agent_target || "" : "");
+  const attention = add(card, "div");
+  attention.className = "case-panel attention-panel";
+  add(attention, "strong", "Perhatian Anda");
+  add(attention, "p", task);
+  const target = choice(attention, "Pilih OPD tujuan", units, mode === "B" && !item.target ? item.agent_target || "" : "");
   target.dataset.case = item.id;
-  const row = add(card, "div");
+  const row = add(attention, "div");
   row.className = "actions";
   const data = () => ({ case: item.id, target: target.value });
   if (item.target) {
