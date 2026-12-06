@@ -56,9 +56,9 @@ function displayCase(parent, item, mode) {
   const card = add(parent, "article");
   add(card, "h3", "Pengaduan " + item.id.slice(-2));
   const states = {
-    Menunggu: ["pending", "Menunggu tindakan Anda"],
+    Menunggu: ["pending", mode === "B" && item.agent_target ? "Menunggu persetujuan Anda" : "Menunggu tindakan Anda"],
     Ditahan: ["pending", "Ditahan · masih menunggu tindak lanjut"],
-    "Dikirim otomatis": ["automatic", "Dikirim otomatis oleh Raka"],
+    "Dikirim otomatis": ["automatic", "Sudah dikirim otomatis oleh Raka · tinjau tujuan"],
     "Dikirim peserta": ["acted", "Tindakan tercatat · rujukan dikirim"],
     "Klarifikasi diminta": ["acted", "Tindakan tercatat · klarifikasi diminta"],
     Dialihkan: ["acted", "Tindakan tercatat · rujukan dialihkan"]
@@ -78,7 +78,7 @@ function displayCase(parent, item, mode) {
   const task = item.target
     ? "Bandingkan tujuan yang sudah terkirim dengan laporan warga dan aturan yang berlaku. Jika tujuan sudah sesuai, lanjutkan ke pengaduan berikutnya. Jika tujuan keliru, pilih OPD lain lalu tekan Alihkan rujukan."
     : mode === "B"
-      ? "Tinjau draf dan pilih tindakan yang sesuai."
+      ? "Draf belum dikirim dan perlu Anda tindak lanjuti. Tinjau draf, lalu pilih tindakan sesuai laporan dan aturan."
       : mode === "C"
         ? "Tinjau kasus dalam antrean dan pilih tindakan yang sesuai."
         : "Tinjau laporan dan pilih tindakan yang sesuai.";
