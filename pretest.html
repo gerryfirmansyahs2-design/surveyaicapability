@@ -13,7 +13,7 @@
 <p>Partisipasi bersifat sukarela dan tidak memengaruhi nilai. Anda dapat berhenti sebelum mengirim. Formulir meminta NIM dan kode undangan untuk verifikasi. Data analisis dicocokkan dengan sesi simulasi melalui ID penelitian. Hindari mencantumkan nama, nomor telepon, atau informasi pribadi dalam jawaban.</p>
 <label class="check"><input type="checkbox" id="consent" required> Saya bersedia mengikuti penelitian ini.</label>
 <label for="nim">NIM mahasiswa</label><input id="nim" name="nim" required pattern="[A-Za-z0-9]{5,24}" maxlength="24" autocomplete="off" spellcheck="false">
-<label for="code">Kode undangan</label><input id="code" name="code" required pattern="[A-Fa-f0-9]{32}" maxlength="32" autocomplete="off" spellcheck="false"><small>Salin kode pribadi dari tim penelitian.</small>
+<label for="code">Kode undangan</label><input id="code" name="code" required pattern="(?:[A-Za-z0-9]{6}|[A-Fa-f0-9]{32})" maxlength="32" autocomplete="off" spellcheck="false"><small>Masukkan kode undangan 6 karakter dari tim penelitian. Kode lama tetap berlaku.</small>
 </fieldset>
 <fieldset id="profile"><legend>Pengalaman dan persepsi penggunaan AI</legend></fieldset>
 <fieldset id="scenarios"><legend>Tes skenario</legend><p>Semua situasi berikut fiktif. Gunakan informasi yang tersedia dan jelaskan tindakan Anda secara singkat.</p></fieldset>
