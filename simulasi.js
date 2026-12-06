@@ -33,11 +33,20 @@ function choice(parent, label, options, initial = "") {
   select.value = initial;
   return select;
 }
-function rules(parent, phase = 0) {
-  const box = add(parent, "details");
-  box.className = phase ? "case-panel attention-panel" : "case-panel citizen-panel";
-  box.open = true;
-  add(box, "summary", phase ? "Aturan terbaru berlaku" : "Aturan rujukan awal");
+function rules(parent, phase = 0, pinned = false, expanded = false) {
+  const group = add(parent, "div");
+  group.className = pinned ? "pinned-rules" : "";
+  if (pinned && phase > 0) {
+    const update = add(group, "div");
+    update.className = "rule-update";
+    add(update, "strong", "Aturan rujukan baru berlaku");
+    add(update, "p", "Rujuk ke BPBD jika pohon tumbang menutup seluruh akses jalan atau luapan saluran sudah masuk ke hunian.");
+  }
+  const box = add(group, "details");
+  if (pinned) box.id = "active-rules";
+  box.className = pinned ? "rule-details" : "case-panel citizen-panel";
+  box.open = !pinned || expanded;
+  add(box, "summary", pinned ? "Lihat semua aturan rujukan" : "Aturan rujukan awal");
   if (!phase) add(box, "p", "Laporan tentang pohon → Unit Pertamanan. Luapan atau sumbatan saluran → Unit Drainase.");
   if (phase) add(box, "p", "Pohon tumbang yang menutup seluruh akses jalan atau luapan saluran yang sudah masuk ke hunian → BPBD. Pemangkasan rutin → Unit Pertamanan. Luapan yang belum masuk hunian atau sumbatan saluran → Unit Drainase.");
   add(box, "p", "Kerusakan permukaan jalan → Bina Marga. Jika lokasi tidak tersedia, minta klarifikasi sebelum merujuk.");
@@ -159,6 +168,7 @@ function render(data) {
   }
   signature = nextSignature;
   const choices = new Map([...workspace.querySelectorAll("select[data-case]")].map(select => [select.dataset.case, select.value]));
+  const expandedRules = document.querySelector('#active-rules')?.open ?? false;
   workspace.replaceChildren();
   const panel = add(workspace, "section");
   if (data.state === "complete") {
@@ -190,17 +200,20 @@ function render(data) {
     add(legend, "strong", title);
     add(legend, "p", description);
   }
-  rules(panel, data.phase);
   if (data.state === "ready") {
+    rules(panel);
     add(panel, "p", "Waktu berjalan sejak sesi dimulai, termasuk jika halaman ditutup. Setiap bagian berlangsung 75 detik.");
     action(panel, "Mulai sesi", "start");
     return;
   }
   const status = add(workspace, "section");
   status.className = "phase";
-  add(status, "strong", "Bagian " + (data.phase + 1) + " dari 3");
-  add(status, "p", "Sisa waktu fase: " + seconds + " detik").id = "timer";
-  if (data.mode === "C") action(status, data.paused ? "Lanjutkan otomatisasi" : "Jeda otomatisasi", data.paused ? "resume" : "pause");
+  const toolbar = add(status, "div");
+  toolbar.className = "phase-toolbar";
+  add(toolbar, "strong", "Bagian " + (data.phase + 1) + " dari 3");
+  add(toolbar, "span", "Sisa waktu fase: " + seconds + " detik").id = "timer";
+  if (data.mode === "C") action(toolbar, data.paused ? "Lanjutkan otomatisasi" : "Jeda otomatisasi", data.paused ? "resume" : "pause");
+  rules(status, data.phase, true, expandedRules);
   for (const item of [...data.cases].reverse()) displayCase(workspace, item, data.mode);
   for (const select of workspace.querySelectorAll("select[data-case]")) {
     if (choices.has(select.dataset.case)) select.value = choices.get(select.dataset.case);
