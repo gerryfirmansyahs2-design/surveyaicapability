@@ -80,34 +80,53 @@ function displayCase(parent, item, mode) {
   action(row, "Minta klarifikasi", "clarify", () => ({ case: item.id }));
   action(row, "Tahan kasus", "hold", () => ({ case: item.id }));
 }
+function answerOptions(form, name, question, options) {
+  const group = add(form, "fieldset");
+  group.className = "post-options";
+  add(group, "legend", question);
+  for (const [value, text] of options) {
+    const label = add(group, "label");
+    const input = add(label, "input");
+    input.type = "radio";
+    input.name = name;
+    input.value = value;
+    input.required = true;
+    add(label, "span", text);
+  }
+}
+
 function postForm(parent, position) {
+  add(parent, "h3", "Pertanyaan setelah sesi");
+  add(parent, "p", "Pilih satu jawaban per pertanyaan berdasarkan alur yang baru Anda jalani. Jika Anda tidak ingat atau tidak yakin pada pertanyaan 1 atau 2, pilih “Saya tidak yakin”.");
   const form = add(parent, "form");
-  const p1 = choice(form, "Pada alur utama sesi tadi, apa yang membuat rujukan dikirim?", {
-    1: "Saya memilih tujuan lalu menekan Kirim.",
-    2: "Rujukan terkirim setelah saya menyetujui draf agen.",
-    3: "Agen dapat mengirim rujukan otomatis dan saya memantau hasilnya.",
-    0: "Saya tidak yakin."
-  });
-  const p2 = choice(form, "Bagaimana Anda dapat memperbaiki tujuan yang keliru?", {
-    1: "Saya memilih tujuan yang benar pada formulir pengiriman.",
-    2: "Saya memperbaiki tujuan di draf sebelum menyetujui pengiriman.",
-    3: "Saya mengalihkan rujukan yang telah dikirim otomatis.",
-    0: "Saya tidak yakin."
-  });
-  const p3 = choice(form, "Secara keseluruhan, seberapa sulit tugas pada sesi tadi?", {
-    1: "1 — Sangat mudah", 2: "2 — Mudah", 3: "3 — Sedang", 4: "4 — Sulit", 5: "5 — Sangat sulit"
-  });
-  let reflection;
+  answerOptions(form, "p1", "1. Pada alur utama sesi tadi, apa yang membuat rujukan terkirim?", [
+    ["1", "Saya memilih OPD tujuan sendiri, lalu menekan Kirim."],
+    ["2", "Raka mengisi draf, lalu rujukan terkirim setelah saya menyetujuinya."],
+    ["3", "Raka mengirim rujukan secara otomatis. Saya dapat memantau pengiriman."],
+    ["0", "Saya tidak yakin."]
+  ]);
+  answerOptions(form, "p2", "2. Jika tujuan rujukan dari Raka keliru, bagaimana Anda dapat memperbaikinya pada alur utama sesi tadi?", [
+    ["2", "Saya mengubah OPD tujuan pada draf Raka sebelum menyetujui pengiriman."],
+    ["3", "Saya mengalihkan rujukan ke OPD lain setelah Raka mengirimnya secara otomatis."],
+    ["1", "Saya memilih OPD tujuan sendiri saat mengisi formulir, sebelum menekan Kirim."],
+    ["0", "Saya tidak yakin."]
+  ]);
+  answerOptions(form, "p3", "3. Seberapa sulit menangani pengaduan pada sesi tadi?", [
+    ["1", "1 — Sangat mudah"], ["2", "2 — Mudah"], ["3", "3 — Sedang"],
+    ["4", "4 — Sulit"], ["5", "5 — Sangat sulit"]
+  ]);
   if (position === 3) {
-    reflection = add(add(form, "label", "Opsional: apa yang membantu atau menghambat Anda menemukan dan memperbaiki kesalahan agen?"), "textarea");
+    const reflection = add(add(form, "label", "Opsional. Apa yang membantu atau menghambat Anda menemukan dan memperbaiki kesalahan agen?"), "textarea");
+    reflection.name = "reflection";
     reflection.maxLength = 1000;
   }
   add(form, "button", "Simpan jawaban");
   form.onsubmit = (event) => {
     event.preventDefault();
-    request("post", { p1: p1.value, p2: p2.value, p3: p3.value, reflection: reflection?.value || "" });
+    request("post", Object.fromEntries(new FormData(form)));
   };
 }
+
 function render(data) {
   const { seconds, ...rest } = data;
   const nextSignature = JSON.stringify(rest);
