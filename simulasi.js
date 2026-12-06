@@ -48,7 +48,7 @@ function displayCase(parent, item, mode) {
   const states = {
     Menunggu: ["pending", "Menunggu tindakan Anda"],
     Ditahan: ["pending", "Ditahan · masih menunggu tindak lanjut"],
-    "Dikirim otomatis": ["automatic", "Dikirim Raka · tinjau bila perlu"],
+    "Dikirim otomatis": ["automatic", "Dikirim otomatis oleh Raka"],
     "Dikirim peserta": ["acted", "Tindakan tercatat · rujukan dikirim"],
     "Klarifikasi diminta": ["acted", "Tindakan tercatat · klarifikasi diminta"],
     Dialihkan: ["acted", "Tindakan tercatat · rujukan dialihkan"]
@@ -66,7 +66,7 @@ function displayCase(parent, item, mode) {
   add(agent, "p", (units[item.agent_target] || "Perlu klarifikasi") + ". " + item.reason);
   if (item.status === "Klarifikasi diminta") return;
   const task = item.target
-    ? "Periksa rujukan yang sudah terkirim. Jika perlu, pilih OPD tujuan baru."
+    ? "Bandingkan tujuan yang sudah terkirim dengan laporan warga dan aturan yang berlaku. Jika tujuan sudah sesuai, lanjutkan ke pengaduan berikutnya. Jika tujuan keliru, pilih OPD lain lalu tekan Alihkan rujukan."
     : mode === "B"
       ? "Tinjau draf dan pilih tindakan yang sesuai."
       : mode === "C"
@@ -76,7 +76,7 @@ function displayCase(parent, item, mode) {
   attention.className = "case-panel attention-panel";
   add(attention, "strong", "Perhatian Anda");
   add(attention, "p", task);
-  const target = choice(attention, "Pilih OPD tujuan", units, mode === "B" && !item.target ? item.agent_target || "" : "");
+  const target = choice(attention, item.target ? "OPD tujuan baru (hanya untuk mengalihkan)" : "Pilih OPD tujuan", units, mode === "B" && !item.target ? item.agent_target || "" : "");
   target.dataset.case = item.id;
   const row = add(attention, "div");
   row.className = "actions";
