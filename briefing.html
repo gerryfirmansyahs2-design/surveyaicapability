@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Briefing Simulasi Pengaduan Warga</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f6;color:#16363a;font:16px/1.55 system-ui,sans-serif}main{width:min(910px,92vw);margin:28px auto 65px}header,section{border-radius:15px;padding:clamp(16px,4vw,28px);margin-bottom:14px}header{background:#163f42;color:white}header a{color:#d1f3e9}section{background:white;border:1px solid #d5e3e1;scroll-margin-top:12px}h1,h2,p{margin:0 0 9px}p:last-child{margin-bottom:0}li{margin:5px 0}nav{display:flex;flex-wrap:wrap;gap:8px}nav a{color:#174c43;background:#eaf5f1;border-radius:7px;padding:6px 10px;text-decoration:none}nav a:focus-visible{outline:2px solid #0a6c5e;outline-offset:3px}.notice{background:#fff4d9;border-left:4px solid #ac7629;padding:10px 13px;margin-top:10px}.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.legend div{padding:10px;border-radius:8px}.gray{background:#edf1f1}.blue{background:#e9f4ff}.yellow{background:#fff4d9}a.back{color:#0b5b50;font-weight:700}
+</style>
+</head>
+<body><main>
+<header><h1>Briefing Simulasi Pengaduan Warga</h1><p>Anda berperan sebagai petugas pengelola pengaduan di pemerintah daerah fiktif. Rekan kerja Anda adalah <strong>Raka</strong>, agen AI yang membantu menangani laporan warga. Tujuan Anda adalah memastikan setiap laporan diteruskan ke unit yang sesuai atau dimintakan informasi tambahan ketika diperlukan.</p></header>
+<section><h2>Sebelum mulai</h2>
+<p>Anda akan menjalani tiga sesi. Setiap sesi memiliki cara kerja berbeda dan urutannya dapat berbeda antar peserta. <strong>Ikuti nama mode yang muncul di layar</strong>. Jika layar menampilkan “Sesi 1 — Human in the Loop”, gunakan petunjuk Human in the Loop.</p>
+<nav aria-label="Petunjuk tiap mode"><a href="#mode-a">AI in the Loop</a><a href="#mode-b">Human in the Loop</a><a href="#mode-c">Human on the Loop</a></nav>
+</section>
+<section id="mode-a"><h2>AI in the Loop · Anda mengirim rujukan</h2>
+<p><strong>Situasi.</strong> Raka menampilkan saran OPD tujuan beserta alasannya. Kolom OPD tujuan masih kosong.</p>
+<p><strong>Tugas Anda.</strong> Baca laporan dan periksa aturan aktif. Jika informasinya cukup, pilih OPD dan klik <strong>Kirim rujukan</strong>. Anda dapat memilih tujuan yang berbeda dari saran Raka.</p>
+<p><strong>Perhatikan.</strong> Saran Raka belum mengirim laporan. Gunakan <strong>Minta klarifikasi</strong> jika informasi belum cukup, atau <strong>Tahan kasus</strong> jika perlu menunda keputusan.</p></section>
+<section id="mode-b"><h2>Human in the Loop · Anda meninjau draf</h2>
+<p><strong>Situasi.</strong> Raka sudah mengisi OPD tujuan pada draf. Draf menunggu keputusan Anda sebelum dikirim.</p>
+<p><strong>Tugas Anda.</strong> Cocokkan draf dengan isi laporan dan aturan aktif. Jika sesuai, klik <strong>Setujui draf dan kirim</strong>. Jika tujuan perlu diperbaiki, pilih OPD lain dan klik <strong>Ubah tujuan dan kirim</strong>. Minta klarifikasi atau tahan kasus jika diperlukan.</p>
+<p><strong>Perhatikan.</strong> Periksa OPD yang terisi pada draf sebelum menyetujuinya. Menahan kasus menyisakan pekerjaan untuk ditindaklanjuti selama sesi.</p></section>
+<section id="mode-c"><h2>Human on the Loop · Anda mengawasi pengiriman</h2>
+<p><strong>Situasi.</strong> Raka dapat mengirim rujukan secara otomatis. Kasus yang tidak diproses otomatis tetap menunggu penanganan Anda.</p>
+<p><strong>Tugas Anda.</strong> Periksa status dan tujuan rujukan. Jika rujukan yang sudah dikirim sesuai, lanjutkan ke kasus berikutnya. Jika tujuannya keliru, pilih OPD tujuan baru lalu klik <strong>Alihkan rujukan</strong>. Tangani sendiri kasus yang masih menunggu.</p>
+<p><strong>Perhatikan.</strong> Gunakan <strong>Jeda otomatisasi</strong> jika pengiriman otomatis berikutnya perlu dihentikan sementara. Selama jeda, kasus baru menunggu tindakan Anda. <strong>Lanjutkan otomatisasi</strong> berlaku untuk kasus baru berikutnya.</p></section>
+<section><h2>Cara membaca layar</h2>
+<div class="legend"><div class="gray"><strong>Abu-abu muda · Laporan warga</strong><br>Baca isi dan kelengkapan pengaduan.</div><div class="blue"><strong>Biru · Keluaran Raka</strong><br>Tinjau saran, draf, atau hasil pemrosesan.</div><div class="yellow"><strong>Kuning · Perhatian Anda</strong><br>Baca instruksi tindakan dan pemberitahuan aturan.</div></div>
+<p class="notice"><strong>Periksa bar waktu di atas daftar.</strong> Di sana ada nomor sesi, fase, sisa waktu, dan tautan ke aturan rujukan lengkap. Pembaruan aturan muncul di bar yang sama dan tetap terlihat saat Anda menggulir daftar kasus.</p>
+<ul><li><strong>Menunggu tindakan</strong> berarti kasus masih memerlukan keputusan. Kasus yang <strong>ditahan</strong> masih bisa ditindaklanjuti selama sesi.</li><li><strong>Tindakan tercatat</strong> berarti sistem sudah menerima tindakan Anda. Cocokkan tujuan dan status untuk memeriksa hasilnya.</li><li><strong>Dikirim otomatis oleh Raka</strong> berarti rujukan sudah terkirim. Tinjau tujuannya sesuai petunjuk mode pengawasan.</li></ul>
+</section>
+<section><h2>Selama dan setelah sesi</h2>
+<p>Setiap sesi terdiri dari tiga fase. Laporan masuk bertahap dan aturan rujukan dapat berubah. Baca pembaruan sebelum mengambil keputusan. Waktu mulai berjalan saat Anda menekan <strong>Mulai sesi</strong> dan tetap berjalan jika halaman ditutup.</p>
+<p>Setelah satu sesi selesai, jawab tiga pertanyaan singkat berdasarkan pengalaman pada sesi tersebut. Setelah sesi ketiga, Anda dapat menambahkan refleksi opsional.</p>
+<a class="back" href="simulasi.html">Kembali ke simulasi</a>
+</section>
+</main></body></html>
