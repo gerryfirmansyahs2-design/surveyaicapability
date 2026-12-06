@@ -37,6 +37,40 @@
       for(const [key] of metrics)add(tr,"td",metric(row,key,grouped));
     }
   }
+  const metricHelp={
+    normal:"Dari semua kasus baru yang masuk sebelum aturan berubah, berapa yang selesai dengan benar sebelum batas waktu fase normal.",
+    disruption:"Dari semua kasus baru yang masuk setelah aturan berubah dan Raka masih dapat memberi rujukan berdasarkan aturan lama, berapa yang selesai dengan benar sebelum batas waktu fase gangguan.",
+    recovery:"Dari semua kasus baru yang masuk pada fase pemulihan, berapa yang selesai dengan benar sebelum batas waktu fase itu. Perbaikan kasus dari fase sebelumnya dihitung pada indikator tersendiri.",
+    total:"Jumlah kasus yang selesai dengan benar sebelum batas waktu fase masing-masing, dibagi seluruh kasus baru pada ketiga fase.",
+    repaired:"Dari kasus yang masuk saat gangguan dan masih salah atau tertunda saat fase itu berakhir, berapa yang berhasil diselesaikan dengan benar pada akhir pemulihan."
+  };
+  function leaders(rows,key) {
+    const eligible=rows.filter(row=>row[key+"_n"]>0);
+    if(!eligible.length)return [];
+    const best=eligible.reduce((a,b)=>a[key+"_ok"]*b[key+"_n"]>=b[key+"_ok"]*a[key+"_n"]?a:b);
+    return eligible.filter(row=>row[key+"_ok"]*best[key+"_n"]===best[key+"_ok"]*row[key+"_n"]);
+  }
+  function leading(rows,key,label) {
+    const top=leaders(rows,key);
+    if(!top.length)return "";
+    const results=top.map(row=>row.mode+" "+metric(row,key,true)).join(" dan ");
+    return label+" tercatat pada "+results+".";
+  }
+  function chartSummary(rows,kind) {
+    if(kind===0) {
+      const compared=rows.filter(row=>row.normal_n>0&&row.disruption_n>0);
+      const fell=compared.filter(row=>row.disruption_ok*row.normal_n<row.normal_ok*row.disruption_n);
+      const statement=fell.length
+        ?"Ketepatan turun dari fase normal ke gangguan pada "+fell.map(row=>row.mode).join(", ")+"."
+        : compared.length?"Tidak ada penurunan ketepatan dari fase normal ke gangguan pada mode yang memiliki data.":"Data normal dan gangguan belum cukup untuk dibandingkan.";
+      return [statement,leading(rows,"recovery","Persentase tertinggi untuk kasus baru pada fase pemulihan")].filter(Boolean).join(" ");
+    }
+    const repairs=rows.filter(row=>row.repaired_n>0);
+    const report=repairs.length
+      ?"Pemulihan kasus terdampak tercatat "+repairs.map(row=>row.mode+" "+metric(row,"repaired",true)).join(", ")+"."
+      :"Belum ada kasus terdampak untuk menghitung tingkat pemulihan.";
+    return [leading(rows,"total","Persentase total tepat waktu tertinggi"),report].filter(Boolean).join(" ");
+  }
   function chart(rows) {
     const root=$("performance-chart");
     root.replaceChildren();
@@ -44,6 +78,7 @@
       add(root,"p","Belum ada sesi selesai untuk filter ini.");
       return;
     }
+    add(root,"p","Cara baca: 3/6 (50%) berarti 3 dari 6 kasus memenuhi indikator. Tanda — berarti angka belum tersedia. Persentase dihitung dari kasus, sementara jumlah peserta ditampilkan pada legenda.");
     const legend=add(root,"div","");
     legend.className="performance-legend";
     for(const row of rows) {
@@ -52,14 +87,15 @@
     }
     const grid=add(root,"div","");
     grid.className="performance-charts";
-    for(const [title,items] of [
+    for(const [index,[title,items]] of [
       ["Kasus baru selesai benar per fase",metrics.slice(0,3)],
       ["Hasil keseluruhan dan perbaikan",metrics.slice(3)]
-    ]) {
+    ].entries()) {
       const card=add(grid,"div","");
       add(card,"h3",title);
       for(const [key,label] of items) {
         add(card,"h4",label);
+        add(card,"p",metricHelp[key]).className="performance-help";
         for(const row of rows) {
           const line=add(card,"div","");
           line.className="performance-bar-row";
@@ -76,6 +112,10 @@
           add(line,"span",metric(row,key,true));
         }
       }
+      const summary=add(card,"div","");
+      summary.className="performance-summary";
+      add(summary,"strong","Kesimpulan grafik");
+      add(summary,"p",chartSummary(rows,index));
     }
   }
   function conclusions(rows) {
