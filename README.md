@@ -36,6 +36,8 @@ Proyek Supabase `surveyaicapability` menggunakan region Singapura. Skema `storag
 
 ### Mendaftarkan peserta
 
+Untuk proyek baru, terapkan `storage.sql`, `testbed.sql`, `admin.sql`, dan `short_invite_codes.sql` sesuai urutan tersebut. Dashboard menerbitkan kode acak 6 karakter. Kode lama tetap valid sampai diganti.
+
 1. Siapkan daftar privat dengan dua kolom `participant_id` dan `nim`. Gunakan S1-01 sampai S1-50 dan S2-01 sampai S2-50. Simpan NIM sebagai teks agar angka nol di depan tetap ada.
 2. Di dasbor privat Supabase, gunakan pola kueri berikut dengan pasangan ID dan NIM yang telah diperiksa. Contoh memakai data fiktif. Jangan commit daftar riil atau hasil kueri.
 3. Bagikan kode undangan secara privat kepada masing-masing mahasiswa. Masukkan ID penelitian pada log simulasi A/B/C. Untuk ekspor analisis, gunakan tabel `ai_survey_responses`, yang menyimpan jawaban dan ID penelitian tanpa kolom NIM.
@@ -45,7 +47,7 @@ with roster(participant_id, nim) as (
   values ('S1-00', 'FIKTIF01')
 ), codes as materialized (
   select participant_id, upper(btrim(nim)) as nim,
-         replace(gen_random_uuid()::text, '-', '') as code
+         sim_private.generate_survey_code() as code
   from roster
 ), inserted as (
   insert into public.ai_survey_participants (participant_id, nim, code_hash)
