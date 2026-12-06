@@ -4,7 +4,7 @@ Buka `simulasi.html` melalui GitHub Pages. Peserta terdaftar masuk menggunakan N
 
 ## Protokol awal
 
-- Peserta mendapat instruksi spesifik untuk sesi yang ditugaskan. Label A/B/C disimpan sebagai metadata.
+- Peserta mendapat instruksi per sesi serta tautan ke `briefing.html` setelah pretest dan sebelum timer dimulai. Nomor sesi mengikuti urutan yang ditugaskan. Nama mode aktual ditampilkan selama sesi; kode A/B/C disimpan sebagai metadata. Catat pembaruan briefing ini sebagai perubahan antarmuka pilot untuk membedakan pengamatan sebelum dan sesudah penerbitan.
 - Setiap sesi memuat tiga fase, masing-masing 75 detik. Kasus masuk pada detik 0, 20 dan 40 relatif terhadap awal fase. Timer server tetap berjalan setelah halaman ditutup. Setelah masuk lagi, peserta kembali ke posisi yang tersimpan.
 - Pada perubahan aturan, beberapa keluaran agen sengaja memakai aturan lama. Paket, jadwal, dan keluaran bersifat deterministik.
 - Setelah setiap sesi peserta mengisi tiga pertanyaan. Refleksi opsional muncul pada sesi ketiga. Durasi dan kesetaraan paket masih perlu dikonfirmasi melalui pilot peserta.
