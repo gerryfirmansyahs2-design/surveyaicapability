@@ -104,13 +104,13 @@ function displayCase(parent, item, mode) {
     return;
   }
   if (mode === "B" && item.agent_target) {
-    explained("Setujui draf dan kirim", "Kirim rujukan ke OPD yang sudah tercantum pada draf Raka.", "approve");
-    explained("Ubah tujuan dan kirim", "Pilih OPD tujuan lain dan kirim rujukan ke tujuan pilihan Anda.", "send", data);
+    explained("Setujui draf dan kirim", "Jika informasi laporan cukup dan OPD pada draf Raka sesuai dengan aturan rujukan yang berlaku.", "approve");
+    explained("Ubah tujuan dan kirim", "Jika OPD pada draf Raka keliru, tetapi informasi laporan cukup untuk menentukan OPD yang tepat. Pilih OPD baru sebelum mengirim.", "send", data);
   } else {
     explained("Kirim rujukan", "Kirim laporan ke OPD yang Anda pilih jika informasinya cukup untuk menentukan tujuan.", "send", data);
   }
-  explained("Minta klarifikasi", "Minta informasi tambahan jika laporan belum cukup jelas untuk menentukan tujuan.", "clarify");
-  explained("Tahan kasus", "Tunda keputusan. Kasus tetap dapat dibuka dan ditindaklanjuti selama sesi.", "hold");
+  explained("Minta klarifikasi", "Jika informasi penting dari warga belum tersedia atau belum jelas sehingga OPD tujuan belum dapat ditentukan.", "clarify");
+  explained("Tahan kasus", "Jika perlu menunda keputusan untuk memeriksa aturan atau berkoordinasi. Rujukan belum dikirim dan kasus dapat ditindaklanjuti selama sesi.", "hold");
 }
 function answerOptions(form, name, question, options) {
   const group = add(form, "fieldset");
