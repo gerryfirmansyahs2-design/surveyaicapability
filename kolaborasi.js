@@ -5,10 +5,51 @@
   const names = {MARGA:"Bina Marga",DRAINASE:"Unit Drainase",PERTAMANAN:"Unit Pertamanan",BPBD:"BPBD"};
   const actions = {approve:"Setujui draf",send:"Kirim tujuan pilihan",reroute:"Alihkan rujukan",clarify:"Minta klarifikasi",hold:"Tahan kasus"};
   const phases = ["Normal","Gangguan","Pemulihan"];
-  let participant;
+  let participant, rubricVersion;
+  const aiBox=$("hit-ai-box"), aiSummary=$("hit-ai-summary"), aiItems=$("hit-ai-items");
+  const generate=$("hit-ai-generate");
+  async function showAI(id, version) {
+    const d=await api("/rest/v1/rpc/ai_hit_auto_status",{p_participant:id,p_version:version},token);
+    if (participant!==id || rubricVersion!==version) return;
+    aiBox.hidden=false;
+    generate.hidden=d.ready;
+    aiItems.replaceChildren();
+    aiSummary.textContent=(d.ready?"Usulan AI tersimpan. ":"Usulan AI belum dibuat. ") +
+      "Penilaian manusia tercatat: "+Math.min(d.humans,2)+" dari 2."+
+      (d.ready&&!d.items?" Usulan dibuka setelah dua penilai menyimpan skor.":"");
+    if (!d.items) return;
+    add(aiItems,"p","Model "+d.model+" · Versi prompt "+d.prompt_version);
+    const list=add(aiItems,"ul","");
+    const titles={verify:"Verifikasi draf",authority:"Kewenangan persetujuan",intervene:"Intervensi",clarify:"Informasi kurang"};
+    for (const [key,item] of Object.entries(d.items)) {
+      add(list,"li",titles[key]+" · "+(item.level===-1?"Belum dapat dinilai":"Level "+item.level)+
+        ". "+item.reason+(item.cases.length?" Bukti: "+item.cases.join(", ")+".":""));
+    }
+  }
+  generate.onclick=()=>{
+    if (!participant) return;
+    const id=participant, version=rubricVersion;
+    run(async()=>{
+      generate.disabled=true;
+      aiSummary.textContent="Sedang membuat usulan penilaian AI…";
+      try {
+        await api("/functions/v1/hit-ai-assessment",{participant_id:id},token);
+        await showAI(id,version);
+        notice("Usulan penilaian AI tersimpan.");
+      } catch (error) {
+        if (participant===id) aiSummary.textContent="Usulan belum tersimpan. "+error.message;
+        throw error;
+      } finally {
+        generate.disabled=false;
+      }
+    });
+  };
   const rpcHit = (p_action,p_data={}) => api("/rest/v1/rpc/ai_hit_rating",{p_action,p_data},token);
   function clear() {
     participant = null;
+    rubricVersion = null;
+    aiBox.hidden = true;
+    aiItems.replaceChildren();
     form.hidden = true;
     for (const node of [evidence,fields,comparison]) node.replaceChildren();
   }
@@ -61,6 +102,7 @@
     if(!id)return;
     const data=await rpcHit("load",{participant_id:id});
     participant=id;
+    rubricVersion=d.version;
     showEvidence(data);
     add(fields,"h3","Rubrik "+data.version);
     for(const [key,title,descriptions] of data.rubric) {
@@ -84,6 +126,8 @@
     form.elements.notes.value=data.rating?.notes||"";
     form.hidden=false;
     showComparison(data);
+    try { await showAI(id,d.version); }
+    catch { notice("Status penilaian AI belum dapat dimuat. Penilaian manual tetap tersedia."); }
   }
   panel.addEventListener("toggle",()=>{if(panel.open&&token)run(()=>refresh());});
   $("hit-refresh").onclick=()=>run(()=>refresh());
