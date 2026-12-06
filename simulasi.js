@@ -137,6 +137,17 @@ function render(data) {
   add(briefing, "p", "Situasi. Laporan warga akan masuk secara bertahap. Tim Anda bertugas memastikan laporan mencapai unit yang tepat atau meminta informasi tambahan bila diperlukan.");
   add(briefing, "p", "Tugas Anda. " + roles[data.mode]);
   add(briefing, "p", "Yang perlu diperhatikan. Gunakan isi laporan, aturan rujukan yang sedang berlaku, dan status kasus saat menentukan tindakan. Periksa pemberitahuan jika aturan diperbarui.");
+  add(briefing, "h3", "Legenda warna");
+  for (const [style, title, description] of [
+    ["attention-panel", "Kuning — Perhatian Anda", "Baca pembaruan aturan dan gunakan panel tindakan untuk menentukan langkah berikutnya."],
+    ["agent-panel", "Biru — Keluaran Raka", "Tinjau saran, draf, atau hasil pemrosesan dari agen."],
+    ["citizen-panel", "Abu-abu muda — Laporan warga", "Baca isi pengaduan dan informasi yang diberikan warga."]
+  ]) {
+    const legend = add(briefing, "div");
+    legend.className = "case-panel " + style;
+    add(legend, "strong", title);
+    add(legend, "p", description);
+  }
   rules(panel, data.phase);
   if (data.state === "ready") {
     add(panel, "p", "Waktu berjalan sejak sesi dimulai, termasuk jika halaman ditutup. Setiap bagian berlangsung 75 detik.");
