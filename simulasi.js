@@ -45,6 +45,17 @@ function rules(parent, phase = 0) {
 function displayCase(parent, item, mode) {
   const card = add(parent, "article");
   add(card, "h3", "Pengaduan " + item.id.slice(-2));
+  const states = {
+    Menunggu: ["pending", "Menunggu tindakan Anda"],
+    Ditahan: ["pending", "Ditahan · masih menunggu tindak lanjut"],
+    "Dikirim otomatis": ["automatic", "Dikirim Raka · tinjau bila perlu"],
+    "Dikirim peserta": ["acted", "Tindakan tercatat · rujukan dikirim"],
+    "Klarifikasi diminta": ["acted", "Tindakan tercatat · klarifikasi diminta"],
+    Dialihkan: ["acted", "Tindakan tercatat · rujukan dialihkan"]
+  };
+  const [stateClass, stateLabel] = states[item.status] || ["pending", item.status];
+  add(card, "p", stateLabel).className = "case-badge " + stateClass;
+  if (item.target) add(card, "p", "Tujuan saat ini: " + units[item.target]).className = "result";
   const report = add(card, "div");
   report.className = "case-panel citizen-panel";
   add(report, "strong", "Laporan warga");
@@ -53,7 +64,6 @@ function displayCase(parent, item, mode) {
   agent.className = "case-panel agent-panel";
   add(agent, "strong", mode === "B" ? "Draf Raka" : mode === "C" ? "Hasil pemrosesan Raka" : "Saran Raka");
   add(agent, "p", (units[item.agent_target] || "Perlu klarifikasi") + ". " + item.reason);
-  add(card, "p", "Status: " + item.status + (item.target ? " · " + units[item.target] : "")).className = "result";
   if (item.status === "Klarifikasi diminta") return;
   const task = item.target
     ? "Periksa rujukan yang sudah terkirim. Jika perlu, pilih OPD tujuan baru."
@@ -71,14 +81,26 @@ function displayCase(parent, item, mode) {
   const row = add(attention, "div");
   row.className = "actions";
   const data = () => ({ case: item.id, target: target.value });
+  function explained(label, description, command, payload = () => ({ case: item.id })) {
+    const group = add(row, "div");
+    group.className = "action-option";
+    const control = action(group, label, command, payload);
+    const note = add(group, "small", description);
+    note.id = item.id + "-" + command + "-help";
+    control.setAttribute("aria-describedby", note.id);
+  }
   if (item.target) {
-    action(row, "Alihkan rujukan", "reroute", data);
+    explained("Alihkan rujukan", "Pilih OPD tujuan baru untuk mengubah rujukan yang sudah terkirim.", "reroute", data);
     return;
   }
-  if (mode === "B" && item.agent_target) action(row, "Setujui draf dan kirim", "approve", () => ({ case: item.id }));
-  action(row, mode === "B" ? "Ubah tujuan dan kirim" : "Kirim rujukan", "send", data);
-  action(row, "Minta klarifikasi", "clarify", () => ({ case: item.id }));
-  action(row, "Tahan kasus", "hold", () => ({ case: item.id }));
+  if (mode === "B" && item.agent_target) {
+    explained("Setujui draf dan kirim", "Kirim rujukan ke OPD yang sudah tercantum pada draf Raka.", "approve");
+    explained("Ubah tujuan dan kirim", "Pilih OPD tujuan lain dan kirim rujukan ke tujuan pilihan Anda.", "send", data);
+  } else {
+    explained("Kirim rujukan", "Kirim laporan ke OPD yang Anda pilih jika informasinya cukup untuk menentukan tujuan.", "send", data);
+  }
+  explained("Minta klarifikasi", "Minta informasi tambahan jika laporan belum cukup jelas untuk menentukan tujuan.", "clarify");
+  explained("Tahan kasus", "Tunda keputusan. Kasus tetap dapat dibuka dan ditindaklanjuti selama sesi.", "hold");
 }
 function answerOptions(form, name, question, options) {
   const group = add(form, "fieldset");
@@ -156,6 +178,7 @@ function render(data) {
   add(briefing, "p", "Situasi. Laporan warga akan masuk secara bertahap. Tim Anda bertugas memastikan laporan mencapai unit yang tepat atau meminta informasi tambahan bila diperlukan.");
   add(briefing, "p", "Tugas Anda. " + roles[data.mode]);
   add(briefing, "p", "Yang perlu diperhatikan. Gunakan isi laporan, aturan rujukan yang sedang berlaku, dan status kasus saat menentukan tindakan. Periksa pemberitahuan jika aturan diperbarui.");
+  add(briefing, "p", "Status pengaduan membantu Anda melihat kasus yang masih menunggu, ditahan, sudah diberi tindakan, atau dikirim oleh Raka.");
   add(briefing, "h3", "Legenda warna");
   for (const [style, title, description] of [
     ["attention-panel", "Kuning — Perhatian Anda", "Baca pembaruan aturan dan gunakan panel tindakan untuk menentukan langkah berikutnya."],
