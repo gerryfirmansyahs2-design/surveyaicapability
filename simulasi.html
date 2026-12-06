@@ -18,7 +18,7 @@
 <section id="login">
 <form id="login-form">
 <label for="nim">NIM mahasiswa</label><input id="nim" name="nim" required pattern="[A-Za-z0-9]{5,24}" maxlength="24" autocomplete="off">
-<label for="code">Kode undangan</label><input id="code" name="code" required pattern="[A-Fa-f0-9]{32}" maxlength="32" type="password" autocomplete="off">
+<label for="code">Kode undangan</label><input id="code" name="code" required pattern="(?:[A-Za-z0-9]{6}|[A-Fa-f0-9]{32})" maxlength="32" type="password" autocomplete="off"><p><small>Masukkan kode undangan 6 karakter dari tim penelitian. Kode lama tetap berlaku.</small></p>
 <button>Masuk atau lanjutkan</button>
 </form>
 <p><a href="pretest.html">Buka survei awal dan pretest</a></p>
