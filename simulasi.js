@@ -5,6 +5,7 @@ const message = document.querySelector("#message");
 const login = document.querySelector("#login");
 const loginForm = document.querySelector("#login-form");
 const units = { MARGA: "Bina Marga", DRAINASE: "Unit Drainase", PERTAMANAN: "Unit Pertamanan", BPBD: "BPBD" };
+const modeNames = { A: "AI in the Loop", B: "Human in the Loop", C: "Human on the Loop" };
 const roles = {
   A: "Raka memberi saran tujuan. Anda memilih OPD tujuan dan mengirim rujukan.",
   B: "Raka menyiapkan draf rujukan. Anda meninjau, lalu menyetujui, mengubah, atau menahan draf sebelum dikirim.",
@@ -176,7 +177,8 @@ function render(data) {
     add(panel, "p", "Jawaban pascasimulasi sudah tersimpan. Terima kasih atas partisipasi Anda.");
     return;
   }
-  add(panel, "h2", "Sesi " + data.position + " dari 3");
+  const sessionTitle = "Sesi " + data.position + (data.mode ? " — " + modeNames[data.mode] : " dari 3");
+  add(panel, "h2", sessionTitle);
   if (data.state === "post") {
     postForm(panel, data.position);
     return;
@@ -201,6 +203,11 @@ function render(data) {
     add(legend, "p", description);
   }
   if (data.state === "ready") {
+    const guide = add(panel, "p");
+    const guideLink = add(guide, "a", "Baca briefing lengkap ketiga mode");
+    guideLink.href = "briefing.html";
+    guideLink.target = "_blank";
+    guideLink.rel = "noopener";
     rules(panel);
     add(panel, "p", "Waktu berjalan sejak sesi dimulai, termasuk jika halaman ditutup. Setiap bagian berlangsung 75 detik.");
     action(panel, "Mulai sesi", "start");
@@ -210,7 +217,8 @@ function render(data) {
   status.className = "phase";
   const toolbar = add(status, "div");
   toolbar.className = "phase-toolbar";
-  add(toolbar, "strong", "Bagian " + (data.phase + 1) + " dari 3");
+  add(toolbar, "strong", sessionTitle);
+  add(toolbar, "span", "Fase " + (data.phase + 1) + " dari 3");
   add(toolbar, "span", "Sisa waktu fase: " + seconds + " detik").id = "timer";
   if (data.mode === "C") action(toolbar, data.paused ? "Lanjutkan otomatisasi" : "Jeda otomatisasi", data.paused ? "resume" : "pause");
   rules(status, data.phase, true, expandedRules);
