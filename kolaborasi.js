@@ -102,7 +102,7 @@
     if(!id)return;
     const data=await rpcHit("load",{participant_id:id});
     participant=id;
-    rubricVersion=d.version;
+    rubricVersion=data.version;
     showEvidence(data);
     add(fields,"h3","Rubrik "+data.version);
     for(const [key,title,descriptions] of data.rubric) {
@@ -126,7 +126,7 @@
     form.elements.notes.value=data.rating?.notes||"";
     form.hidden=false;
     showComparison(data);
-    try { await showAI(id,d.version); }
+    try { await showAI(id,rubricVersion); }
     catch { notice("Status penilaian AI belum dapat dimuat. Penilaian manual tetap tersedia."); }
   }
   panel.addEventListener("toggle",()=>{if(panel.open&&token)run(()=>refresh());});
