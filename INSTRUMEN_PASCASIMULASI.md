@@ -4,33 +4,33 @@ Draf untuk uji coba. Gunakan butir yang sama setelah setiap sesi, segera setelah
 
 ## Bagian 1. Setelah setiap sesi
 
-**Petunjuk peserta:** Jawab berdasarkan alur yang Anda alami pada sesi yang baru selesai. Pilih satu jawaban untuk setiap pertanyaan.
+**Petunjuk peserta:** Jawab berdasarkan alur yang Anda alami pada sesi yang baru selesai. Pilih satu jawaban untuk setiap pertanyaan. Jika Anda tidak ingat atau tidak yakin pada pertanyaan 1 atau 2, pilih “Saya tidak yakin”.
 
 ### P1. Pengiriman rujukan
 
-Pada alur utama sesi tadi, apa yang membuat rujukan pengaduan dikirim?
+Pada alur utama sesi tadi, apa yang membuat rujukan terkirim?
 
 | Kode | Pilihan |
 |---|---|
-| 1 | Saya memilih tujuan rujukan lalu menekan Kirim. |
-| 2 | Agen menyiapkan draf dan rujukan terkirim setelah saya menyetujuinya. |
-| 3 | Agen dapat mengirim rujukan otomatis dan saya memantau hasil pengirimannya. |
+| 1 | Saya memilih OPD tujuan sendiri, lalu menekan Kirim. |
+| 2 | Raka mengisi draf, lalu rujukan terkirim setelah saya menyetujuinya. |
+| 3 | Raka mengirim rujukan secara otomatis. Saya dapat memantau pengiriman. |
 | 0 | Saya tidak yakin. |
 
 ### P2. Cara mengoreksi tujuan
 
-Jika agen menetapkan atau menyarankan tujuan yang keliru, bagaimana Anda dapat memperbaikinya pada alur utama sesi tadi?
+Jika tujuan rujukan dari Raka keliru, bagaimana Anda dapat memperbaikinya pada alur utama sesi tadi?
 
 | Kode | Pilihan |
 |---|---|
-| 1 | Saya memilih tujuan yang benar pada formulir pengiriman. |
-| 2 | Saya memperbaiki tujuan di draf agen sebelum menyetujui pengiriman. |
-| 3 | Saya mengalihkan rujukan yang telah dikirim otomatis. |
+| 2 | Saya mengubah OPD tujuan pada draf Raka sebelum menyetujui pengiriman. |
+| 3 | Saya mengalihkan rujukan ke OPD lain setelah Raka mengirimnya secara otomatis. |
+| 1 | Saya memilih OPD tujuan sendiri saat mengisi formulir, sebelum menekan Kirim. |
 | 0 | Saya tidak yakin. |
 
 ### P3. Kesulitan tugas
 
-Secara keseluruhan, seberapa sulit bagi Anda untuk menangani pengaduan pada sesi tadi?
+Seberapa sulit menangani pengaduan pada sesi tadi?
 
 **1** Sangat mudah · **2** Mudah · **3** Sedang · **4** Sulit · **5** Sangat sulit.
 
