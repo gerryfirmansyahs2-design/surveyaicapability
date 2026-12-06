@@ -6,9 +6,9 @@ const login = document.querySelector("#login");
 const loginForm = document.querySelector("#login-form");
 const units = { MARGA: "Bina Marga", DRAINASE: "Unit Drainase", PERTAMANAN: "Unit Pertamanan", BPBD: "BPBD" };
 const roles = {
-  A: "Agen menampilkan saran. Anda memilih tujuan rujukan dan mengirimkannya.",
-  B: "Periksa draf agen. Setujui, ubah, atau tahan sebelum rujukan dikirim.",
-  C: "Agen mengirim secara otomatis. Pantau hasilnya. Anda dapat mengalihkan rujukan atau menjeda otomatisasi."
+  A: "Raka memberi saran tujuan. Anda memilih OPD tujuan dan mengirim rujukan.",
+  B: "Raka menyiapkan draf rujukan. Anda meninjau, lalu menyetujui, mengubah, atau menahan draf sebelum dikirim.",
+  C: "Raka mengirim rujukan secara otomatis sesuai kewenangannya. Anda memantau pengiriman, menangani kasus yang menunggu, dan dapat mengalihkan rujukan atau menjeda otomatisasi."
 };
 let credentials, snapshot, signature, busy = false;
 
@@ -44,10 +44,18 @@ function rules(parent, phase = 0) {
 function displayCase(parent, item, mode) {
   const card = add(parent, "article");
   add(card, "h3", "Pengaduan " + item.id.slice(-2));
-  add(card, "p", item.report);
-  add(card, "p", (mode === "B" ? "Draf agen — " : "Keluaran agen — ") + (units[item.agent_target] || "perlu klarifikasi") + ". " + item.reason);
+  add(card, "p", "Situasi warga. " + item.report);
+  add(card, "p", (mode === "B" ? "Draf Raka. " : mode === "C" ? "Hasil pemrosesan Raka. " : "Saran Raka. ") + (units[item.agent_target] || "perlu klarifikasi") + ". " + item.reason);
   add(card, "p", "Status: " + item.status + (item.target ? " · " + units[item.target] : "")).className = "result";
   if (item.status === "Klarifikasi diminta") return;
+  const task = item.target
+    ? "Periksa rujukan yang sudah terkirim. Jika perlu, pilih OPD tujuan baru."
+    : mode === "B"
+      ? "Tinjau draf dan pilih tindakan yang sesuai."
+      : mode === "C"
+        ? "Tinjau kasus dalam antrean dan pilih tindakan yang sesuai."
+        : "Tinjau laporan dan pilih tindakan yang sesuai.";
+  add(card, "p", "Tugas Anda. " + task);
   const target = choice(card, "Pilih OPD tujuan", units, mode === "B" && !item.target ? item.agent_target || "" : "");
   target.dataset.case = item.id;
   const row = add(card, "div");
@@ -112,7 +120,13 @@ function render(data) {
     postForm(panel, data.position);
     return;
   }
-  add(panel, "p", roles[data.mode]);
+  const briefing = add(panel, "details");
+  briefing.open = data.state === "ready";
+  add(briefing, "summary", "Briefing peran dan tugas");
+  add(briefing, "p", "Peran Anda. Anda adalah petugas pengelola pengaduan di sebuah pemerintah daerah fiktif dan bekerja bersama Raka, agen AI dalam simulasi ini.");
+  add(briefing, "p", "Situasi. Laporan warga akan masuk secara bertahap. Tim Anda bertugas memastikan laporan mencapai unit yang tepat atau meminta informasi tambahan bila diperlukan.");
+  add(briefing, "p", "Tugas Anda. " + roles[data.mode]);
+  add(briefing, "p", "Yang perlu diperhatikan. Gunakan isi laporan, aturan rujukan yang sedang berlaku, dan status kasus saat menentukan tindakan. Periksa pemberitahuan jika aturan diperbarui.");
   rules(panel, data.phase);
   if (data.state === "ready") {
     add(panel, "p", "Waktu berjalan sejak sesi dimulai, termasuk jika halaman ditutup. Setiap bagian berlangsung 75 detik.");
