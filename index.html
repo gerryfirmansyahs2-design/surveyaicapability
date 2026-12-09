@@ -7,6 +7,7 @@
 <style>
 :root{color-scheme:light;--ink:#142d32;--muted:#4b6267;--green:#095e54;--line:#cbdcda;--paper:#f3f7f6}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{width:min(960px,calc(100% - 36px));margin:clamp(20px,7vw,84px) auto}header{background:#143c40;color:white;border-radius:24px;padding:clamp(24px,6vw,62px)}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.08;margin:0 0 16px;max-width:16ch;letter-spacing:-.04em}header p{color:#dfefed;max-width:56ch;margin:0}nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}nav a{border:1px solid #c6e5df;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:700;color:#fff}nav a:first-child{background:#e7f8f1;color:#163c39}a:focus-visible,summary:focus-visible{outline:3px solid #398574;outline-offset:4px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);margin-top:20px}h2{font-size:1.35rem;margin:0 0 12px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}.steps li{padding:16px;background:var(--paper);border-radius:12px}.steps strong{display:block;margin-bottom:4px}.steps p,.panel p{margin:0;color:var(--muted)}.status{margin-top:16px!important}.panel p+p{margin-top:10px}summary{cursor:pointer;font-weight:700}details p{margin-top:8px!important}@media(max-width:650px){.steps{grid-template-columns:1fr}}
+nav a.nav-support{background:#35453e;border-color:#d6b775;color:#ffe2a3}nav a.nav-support:hover{background:#4a503d;color:#ffedc4}nav a.nav-support:focus-visible{outline-color:#ffe2a3}
 </style>
 </head>
 <body>
@@ -17,8 +18,8 @@
 <nav aria-label="Pilihan peserta">
 <a href="pretest.html">Mulai penelitian</a>
 <a href="simulasi.html">Mulai atau lanjutkan simulasi</a>
-<a href="briefing.html">Briefing Simulasi</a>
-<a href="#informasi">Informasi dan bantuan</a>
+<a class="nav-support" href="briefing.html">Briefing Simulasi</a>
+<a class="nav-support" href="#informasi">Informasi dan bantuan</a>
 </nav>
 </header>
 <section class="panel" aria-labelledby="alur">
